@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddhima fashion | Premium Silk Sarees</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #16a34a;
+            --light-green: #dcfce7;
+            --dark-green: #15803d;
+            --accent-gold: #d4a574;
+        }
+        body { font-family: 'Poppins', sans-serif; }
+        h1, h2, h3, h4, .brand-font { font-family: 'Playfair Display', serif; }
+
+        .hero-pattern {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 50%, #f0fdf4 100%);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(22, 163, 74, 0.15);
+        }
+
+        .btn-glow {
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(22, 163, 74, 0.4);
+            transform: scale(1.02);
+        }
+
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cart-badge {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .product-img {
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        .scroll-smooth { scroll-behavior: smooth; }
+
+        .offer-badge {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+        }
+        .phone-btn {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .category-active {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: white;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #f0fdf4, #ffffff);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-white text-gray-800 scroll-smooth">
+
+    <!-- Fixed Navigation -->
+    <nav class="glass-nav fixed top-0 w-full z-50 border-b border-green-100 shadow-sm">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center text-white font-bold text-lg brand-font">DS</div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 brand-font">Riddhima fashion</h1>
+                        <p class="text-xs text-green-600 -mt-1">Premium Silk Sarees</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#home" class="text-gray-700 hover:text-green-600 font-medium transition">Home</a>
+                    <a href="#products" class="text-gray-700 hover:text-green-600 font-medium transition">Collections</a>
+                    <a href="#offers" class="text-gray-700 hover:text-green-600 font-medium transition">Offers</a>
+                    <a href="#about" class="text-gray-700 hover:text-green-600 font-medium transition">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-green-600 font-medium transition">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative p-2 rounded-full hover:bg-green-50 transition">
+                        <i class="fas fa-shopping-cart text-xl text-gray-700"></i>
+                        <span id="cartCount" class="cart-badge absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-full hover:bg-green-50 transition">
+                        <i class="fas fa-bars text-xl text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-green-100">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-green-600 font-medium">Home</a>
+                <a href="#products" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-green-600 font-medium">Collections</a>
+                <a href="#offers" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-green-600 font-medium">Offers</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-green-600 font-medium">About</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-green-600 font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+        <a href="https://wa.me/916380463408?text=Hi%20Deva%20Silks!%20I%20am%20interested%20in%20your%20silk%20saree%20collections.%20Please%20share%20more%20details." 
+           target="_blank" 
+           class="whatsapp-btn w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition float-anim">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+        <a href="tel:+916380463408" 
+           class="phone-btn w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition">
+            <i class="fas fa-phone text-xl"></i>
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-pattern pt-24 pb-16 md:pt-32 md:pb-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <div class="md:w-1/2 text-center md:text-left">
+                    <div class="inline-block px-4 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold mb-4">
+                        <i class="fas fa-gem mr-2"></i>Authentic Kanchipuram Silk
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4 leading-tight brand-font">
+                        Timeless Elegance in <span class="gradient-text">Every Thread</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Discover our exquisite collection of pure silk sarees, handwoven by master craftsmen. 
+                        From traditional Kanchipuram to contemporary designs, find your perfect drape.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#products" class="btn-glow px-8 py-4 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-bag"></i> Shop Now
+                        </a>
+                        <a href="https://wa.me/916380463408?text=Hi%20Deva%20Silks!%20I%20want%20to%20see%20your%20latest%20collection." 
+                           target="_blank"
+                           class="btn-glow px-8 py-4 border-2 border-green-600 text-green-700 rounded-full font-semibold text-lg hover:bg-green-50 transition flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp"></i> WhatsApp Us
+                        </a>
+                    </div>
+                    <div class="mt-8 flex items-center gap-6 justify-center md:justify-start text-gray-500">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Pure Silk</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Handwoven</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Free Shipping</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://www.samyakk.com/blog/wp-content/uploads/2025/06/Kanchipuram-Silk-Saree-for-Women.jpg" 
+                             alt="Premium Silk Saree Collection" 
+                             class="w-full h-[400px] md:h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-star text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900">4.9/5</p>
+                            <p class="text-xs text-gray-500">Customer Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Banner -->
+    <section id="offers" class="py-8 bg-gradient-to-r from-green-600 to-green-700 text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap items-center justify-center gap-4 md:gap-8 text-center">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-percentage text-2xl text-yellow-300"></i>
+                    <div class="text-left">
+                        <p class="font-bold text-lg">20% OFF</p>
+                        <p class="text-xs text-green-100">First Order</p>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-8 bg-green-400"></div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-truck text-2xl text-yellow-300"></i>
+                    <div class="text-left">
+                        <p class="font-bold text-lg">Free Delivery</p>
+                        <p class="text-xs text-green-100">Orders above ₹5000</p>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-8 bg-green-400"></div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-gift text-2xl text-yellow-300"></i>
+                    <div class="text-left">
+                        <p class="font-bold text-lg">Free Blouse</p>
+                        <p class="text-xs text-green-100">With every saree</p>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-8 bg-green-400"></div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-undo text-2xl text-yellow-300"></i>
+                    <div class="text-left">
+                        <p class="font-bold text-lg">Easy Returns</p>
+                        <p class="text-xs text-green-100">7-day return policy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 brand-font">Our Collections</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our curated selection of premium silk sarees, each piece a masterpiece of traditional craftsmanship.</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="filterCategory('all')" id="cat-all" class="category-active px-6 py-2 rounded-full font-medium transition shadow-sm">All</button>
+                <button onclick="filterCategory('kanchipuram')" id="cat-kanchipuram" class="px-6 py-2 rounded-full bg-white text-gray-700 hover:bg-green-50 font-medium transition shadow-sm border border-gray-200">Kanchipuram</button>
+                <button onclick="filterCategory('banarasi')" id="cat-banarasi" class="px-6 py-2 rounded-full bg-white text-gray-700 hover:bg-green-50 font-medium transition shadow-sm border border-gray-200">Banarasi</button>
+                <button onclick="filterCategory('mysore')" id="cat-mysore" class="px-6 py-2 rounded-full bg-white text-gray-700 hover:bg-green-50 font-medium transition shadow-sm border border-gray-200">Mysore Silk</button>
+                <button onclick="filterCategory('paithani')" id="cat-paithani" class="px-6 py-2 rounded-full bg-white text-gray-700 hover:bg-green-50 font-medium transition shadow-sm border border-gray-200">Paithani</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://cdn.shopify.com/s/files/1/0485/9386/2817/files/ADIL2715_f_1024x1024.jpg?v=1721919361" 
+                             alt="Silk Saree Craftsmanship" 
+                             class="rounded-2xl shadow-lg w-full h-48 md:h-64 object-cover">
+                        <img src="https://www.samyakk.com/blog/wp-content/uploads/2023/02/re1677_1-1.jpg" 
+                             alt="Traditional Weaving" 
+                             class="rounded-2xl shadow-lg w-full h-48 md:h-64 object-cover mt-8">
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="inline-block px-4 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold mb-4">
+                        <i class="fas fa-info-circle mr-2"></i>About Us
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 brand-font">Crafting Elegance Since 1985</h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Riddhima fashion has been a trusted name in traditional silk sarees for over three decades. 
+                        We work directly with master weavers from Kanchipuram, Varanasi, and Mysore to bring you 
+                        authentic, handwoven silk sarees that celebrate India's rich textile heritage.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Every saree in our collection is crafted with pure silk threads, intricate zari work, 
+                        and traditional motifs that tell stories of our cultural legacy. We believe in preserving 
+                        the art of handloom weaving while offering contemporary designs for the modern woman.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-green-50 rounded-xl p-4 text-center">
+                            <p class="text-2xl font-bold text-green-700">35+</p>
+                            <p class="text-sm text-gray-600">Years of Excellence</p>
+                        </div>
+                        <div class="bg-green-50 rounded-xl p-4 text-center">
+                            <p class="text-2xl font-bold text-green-700">10,000+</p>
+                            <p class="text-sm text-gray-600">Happy Customers</p>
+                        </div>
+                        <div class="bg-green-50 rounded-xl p-4 text-center">
+                            <p class="text-2xl font-bold text-green-700">500+</p>
+                            <p class="text-sm text-gray-600">Unique Designs</p>
+                        </div>
+                        <div class="bg-green-50 rounded-xl p-4 text-center">
+                            <p class="text-2xl font-bold text-green-700">100%</p>
+                            <p class="text-sm text-gray-600">Pure Silk Guarantee</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-green-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12 brand-font">What Our Customers Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="testimonial-card rounded-2xl p-6 shadow-sm">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4">"The Kanchipuram silk saree I ordered was absolutely stunning. The quality is exceptional and the zari work is intricate. Highly recommend Deva Silks!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-green-200 rounded-full flex items-center justify-center text-green-700 font-bold">PK</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Priya Kumar</p>
+                            <p class="text-xs text-gray-500">Chennai</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card rounded-2xl p-6 shadow-sm">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Best online silk saree shopping experience! The delivery was prompt, packaging was beautiful, and the saree exceeded my expectations. Will definitely order again."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-green-200 rounded-full flex items-center justify-center text-green-700 font-bold">SR</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Sangeetha R</p>
+                            <p class="text-xs text-gray-500">Bangalore</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card rounded-2xl p-6 shadow-sm">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star-half-alt text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4">"I ordered a Banarasi saree for my daughter's wedding. The craftsmanship is remarkable and the customer service was very helpful in selecting the right piece."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-green-200 rounded-full flex items-center justify-center text-green-700 font-bold">LM</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Lakshmi M</p>
+                            <p class="text-xs text-gray-500">Hyderabad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 brand-font">Get In Touch</h2>
+                <p class="text-gray-600">Have questions? Reach out to us directly via WhatsApp or phone call.</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 shadow-sm border border-green-100">
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fab fa-whatsapp text-green-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">WhatsApp</p>
+                                    <a href="https://wa.me/916380463408" target="_blank" class="font-semibold text-gray-900 hover:text-green-600 transition">+91 63804 63408</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-phone text-blue-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Phone</p>
+                                    <a href="tel:+916380463408" class="font-semibold text-gray-900 hover:text-blue-600 transition">+91 63804 63408</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-purple-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Email</p>
+                                    <p class="font-semibold text-gray-900">devasilks@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-orange-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Address</p>
+                                    <p class="font-semibold text-gray-900">123 Silk Market, Kanchipuram, Tamil Nadu</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <p class="text-sm text-gray-500 mb-3">Business Hours</p>
+                            <div class="space-y-1 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Monday - Saturday</span>
+                                    <span class="font-semibold text-gray-900">9:00 AM - 8:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Sunday</span>
+                                    <span class="font-semibold text-gray-900">10:00 AM - 6:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 shadow-sm">
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">Send us a Message</h3>
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-green-500 transition" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-green-500 transition" placeholder="Enter your phone number">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                                <textarea required rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-green-500 transition resize-none" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl font-semibold hover:shadow-lg transition btn-glow">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center text-white font-bold brand-font">DS</div>
+                        <h3 class="text-xl font-bold brand-font">Riddhima fashion</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Premium silk sarees crafted with tradition and elegance. Your trusted partner for authentic Indian silk since 1985.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-green-400 transition">Home</a></li>
+                        <li><a href="#products" class="hover:text-green-400 transition">Collections</a></li>
+                        <li><a href="#about" class="hover:text-green-400 transition">About Us</a></li>
+                        <li><a href="#contact" class="hover:text-green-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Collections</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#products" onclick="filterCategory('kanchipuram')" class="hover:text-green-400 transition">Kanchipuram Silk</a></li>
+                        <li><a href="#products" onclick="filterCategory('banarasi')" class="hover:text-green-400 transition">Banarasi Silk</a></li>
+                        <li><a href="#products" onclick="filterCategory('mysore')" class="hover:text-green-400 transition">Mysore Silk</a></li>
+                        <li><a href="#products" onclick="filterCategory('paithani')" class="hover:text-green-400 transition">Paithani</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect With Us</h4>
+                    <div class="flex gap-3 mb-4">
+                        <a href="https://wa.me/916380463408" target="_blank" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-500 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:+916380463408" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-500 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 text-sm">+91 63804 63408</p>
+                    <p class="text-gray-400 text-sm">devasilks@gmail.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 text-sm"> Riddhima fashion. All rights reserved. | Pure Silk | Handwoven with Love</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 translate-x-full" id="cartPanel">
+            <div class="flex flex-col h-full">
+                <div class="flex items-center justify-between p-6 border-b border-gray-100">
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <i class="fas fa-shopping-cart text-green-600"></i> Your Cart
+                    </h3>
+                    <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+                        <i class="fas fa-times text-gray-600"></i>
+                    </button>
+                </div>
+                <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <!-- Cart items rendered by JS -->
+                </div>
+                <div id="cartFooter" class="border-t border-gray-100 p-6 space-y-4">
+                    <div class="flex justify-between items-center text-lg font-bold">
+                        <span>Total:</span>
+                        <span id="cartTotal" class="text-green-700">₹0</span>
+                    </div>
+                    <button onclick="openOrderModal()" class="w-full py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl font-semibold hover:shadow-lg transition btn-glow">
+                        <i class="fas fa-check-circle mr-2"></i>Proceed to Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeOrderModal()"></div>
+        <div class="absolute inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 md:p-8">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clipboard-check text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 brand-font">Order Details</h3>
+                    <p class="text-gray-500 text-sm mt-1">Please fill in your delivery information</p>
+                </div>
+
+                <div id="orderSummary" class="bg-green-50 rounded-xl p-4 mb-6 space-y-2">
+                    <!-- Order summary rendered by JS -->
+                </div>
+
+                <form onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                        <input type="text" id="orderName" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 transition" placeholder="Enter your full name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+                        <input type="tel" id="orderPhone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 transition" placeholder="Enter your phone number">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Delivery Address *</label>
+                        <textarea id="orderAddress" required rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 transition resize-none" placeholder="Enter your complete address with landmark"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">City & Pincode</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <input type="text" id="orderCity" class="px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 transition" placeholder="City">
+                            <input type="text" id="orderPincode" class="px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 transition" placeholder="Pincode">
+                        </div>
+                    </div>
+                    <div class="pt-4 flex gap-3">
+                        <button type="button" onclick="closeOrderModal()" class="flex-1 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition">
+                            Cancel
+                        </button>
+                        <button type="submit" class="flex-1 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl font-semibold hover:shadow-lg transition btn-glow">
+                            <i class="fab fa-whatsapp mr-2"></i>Confirm Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="successToast" class="fixed top-24 right-4 z-50 transform translate-x-full transition-transform duration-300">
+        <div class="bg-white rounded-xl shadow-xl border-l-4 border-green-500 p-4 flex items-center gap-3 max-w-sm">
+            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-check text-green-600"></i>
+            </div>
+            <div>
+                <p class="font-semibold text-gray-900" id="toastTitle">Success!</p>
+                <p class="text-sm text-gray-600" id="toastMessage">Item added to cart</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Royal Red Kanchipuram",
+                category: "kanchipuram",
+                price: 12500,
+                originalPrice: 15000,
+                image: "https://www.samyakk.com/blog/wp-content/uploads/2025/06/Kanchipuram-Silk-Saree-for-Women.jpg",
+                description: "Pure silk with golden zari border, traditional temple design",
+                rating: 4.9,
+                reviews: 128
+            },
+            {
+                id: 2,
+                name: "Pink Striped Kanchipuram",
+                category: "kanchipuram",
+                price: 9800,
+                originalPrice: 12000,
+                image: "https://cdn.shopify.com/s/files/1/0485/9386/2817/files/ADIL2715_f_1024x1024.jpg?v=1721919361",
+                description: "Modern striped design with traditional pallu, lightweight silk",
+                rating: 4.8,
+                reviews: 96
+            },
+            {
+                id: 3,
+                name: "Magenta-Green Dual Tone",
+                category: "kanchipuram",
+                price: 14500,
+                originalPrice: 18000,
+                image: "https://www.samyakk.com/blog/wp-content/uploads/2023/02/re1677_1-1.jpg",
+                description: "Dual tone silk with intricate peacock motifs, heavy zari work",
+                rating: 5.0,
+                reviews: 85
+            },
+            {
+                id: 4,
+                name: "Purple Temple Border",
+                category: "kanchipuram",
+                price: 11000,
+                originalPrice: 13500,
+                image: "http://thesstudioonline.com/cdn/shop/files/purple-temple-68306f285c9f6.webp?v=1748005200",
+                description: "Traditional temple border design with pure gold zari",
+                rating: 4.7,
+                reviews: 72
+            },
+            {
+                id: 5,
+                name: "Pink-Gold Banarasi",
+                category: "banarasi",
+                price: 13500,
+                originalPrice: 16500,
+                image: "https://cliosilks.com/cdn/shop/files/Cliojune_250599.jpg?v=1754381882&width=2730",
+                description: "Rich Banarasi weave with floral jaal pattern, brocade silk",
+                rating: 4.9,
+                reviews: 110
+            },
+            {
+                id: 6,
+                name: "Classic Mysore Silk",
+                category: "mysore",
+                price: 8500,
+                originalPrice: 10000,
+                image: "https://www.samyakk.com/blog/wp-content/uploads/2025/06/Kanchipuram-Silk-Saree-for-Women.jpg",
+                description: "Pure Mysore crepe silk with traditional border, lightweight",
+                rating: 4.6,
+                reviews: 64
+            },
+            {
+                id: 7,
+                name: "Peacock Blue Paithani",
+                category: "paithani",
+                price: 18500,
+                originalPrice: 22000,
+                image: "https://cdn.shopify.com/s/files/1/0485/9386/2817/files/ADIL2715_f_1024x1024.jpg?v=1721919361",
+                description: "Maharashtra's pride with peacock pallu design, pure silk",
+                rating: 4.9,
+                reviews: 45
+            },
+            {
+                id: 8,
+                name: "Green-Gold Kanchipuram",
+                category: "kanchipuram",
+                price: 13200,
+                originalPrice: 16000,
+                image: "https://www.samyakk.com/blog/wp-content/uploads/2023/02/re1677_1-1.jpg",
+                description: "Traditional green with heavy gold zari, bridal collection",
+                rating: 4.8,
+                reviews: 92
+            }
+        ];
+
+        let cart = [];
+        let currentCategory = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+        });
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filtered = currentCategory === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentCategory);
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 card-hover border border-gray-100">
+                    <div class="relative overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="product-img w-full h-64 object-cover">
+                        <div class="absolute top-3 left-3">
+                            <span class="offer-badge text-white text-xs font-bold px-3 py-1 rounded-full">
+                                ${Math.round((1 - product.price/product.originalPrice) * 100)}% OFF
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white/90 backdrop-blur text-gray-700 text-xs font-semibold px-2 py-1 rounded-lg flex items-center gap-1">
+                                <i class="fas fa-star text-yellow-400"></i> ${product.rating}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between mb-2">
+                            <h3 class="font-bold text-gray-900 text-lg leading-tight">${product.name}</h3>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-3 line-clamp-2">${product.description}</p>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-2xl font-bold text-green-700">₹${product.price.toLocaleString()}</span>
+                            <span class="text-sm text-gray-400 line-through">₹${product.originalPrice.toLocaleString()}</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
+                            <i class="fas fa-comment-alt"></i> ${product.reviews} reviews
+                        </div>
+                        <button onclick="addToCart(${product.id})" class="w-full py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl font-semibold hover:shadow-lg transition btn-glow flex items-center justify-center gap-2">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Category
+        function filterCategory(category) {
+            currentCategory = category;
+
+            // Update button styles
+            document.querySelectorAll('[id^="cat-"]').forEach(btn => {
+                btn.classList.remove('category-active');
+                btn.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+            });
+
+            const activeBtn = document.getElementById(`cat-${category}`);
+            activeBtn.classList.add('category-active');
+            activeBtn.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+
+            renderProducts();
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast('Added to Cart!', `${product.name} has been added to your cart.`);
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // Update Quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+
+            const cartItems = document.getElementById('cartItems');
+            const cartFooter = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shopping-cart text-3xl text-gray-300"></i>
+                        </div>
+                        <p class="text-gray-500 font-medium">Your cart is empty</p>
+                        <p class="text-gray-400 text-sm mt-1">Add some beautiful sarees!</p>
+                        <button onclick="toggleCart()" class="mt-4 px-6 py-2 bg-green-600 text-white rounded-full text-sm font-medium hover:bg-green-700 transition">
+                            Continue Shopping
+                        </button>
+                    </div>
+                `;
+                cartFooter.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 bg-gray-50 rounded-xl p-4 slide-in">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-900 text-sm">${item.name}</h4>
+                            <p class="text-green-700 font-bold">₹${item.price.toLocaleString()}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-100 transition">
+                                    <i class="fas fa-minus text-xs"></i>
+                                </button>
+                                <span class="font-semibold text-sm w-6 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-100 transition">
+                                    <i class="fas fa-plus text-xs"></i>
+                                </button>
+                                <button onclick="removeFromCart(${item.id})" class="ml-auto text-red-500 hover:text-red-700 transition">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString();
+                cartFooter.style.display = 'block';
+            }
+        }
+
+        // Toggle Cart
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const panel = document.getElementById('cartPanel');
+
+            if (sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                setTimeout(() => {
+                    panel.style.transform = 'translateX(0)';
+                }, 10);
+            } else {
+                panel.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    sidebar.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Open Order Modal
+        function openOrderModal() {
+            if (cart.length === 0) return;
+
+            const modal = document.getElementById('orderModal');
+            const summary = document.getElementById('orderSummary');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            summary.innerHTML = `
+                <p class="font-semibold text-gray-900 mb-2">Order Summary</p>
+                ${cart.map(item => `
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">${item.name} x${item.quantity}</span>
+                        <span class="font-semibold">₹${(item.price * item.quantity).toLocaleString()}</span>
+                    </div>
+                `).join('')}
+                <div class="border-t border-green-200 pt-2 mt-2 flex justify-between font-bold text-green-700">
+                    <span>Total Amount:</span>
+                    <span>₹${total.toLocaleString()}</span>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            toggleCart();
+        }
+
+        // Close Order Modal
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+
+        // Handle Order Submit
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('orderName').value;
+            const phone = document.getElementById('orderPhone').value;
+            const address = document.getElementById('orderAddress').value;
+            const city = document.getElementById('orderCity').value;
+            const pincode = document.getElementById('orderPincode').value;
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            let message = `*New Order from Riddhima fashion Website*%0A%0A`;
+            message += `*Customer Details:*%0A`;
+            message += `Name: ${name}%0A`;
+            message += `Phone: ${phone}%0A`;
+            message += `Address: ${address}%0A`;
+            if (city) message += `City: ${city}%0A`;
+            if (pincode) message += `Pincode: ${pincode}%0A`;
+            message += `%0A*Order Items:*%0A`;
+
+            cart.forEach(item => {
+                message += `• ${item.name} x${item.quantity} - ₹${(item.price * item.quantity).toLocaleString()}%0A`;
+            });
+
+            message += `%0A*Total Amount: ₹${total.toLocaleString()}*%0A`;
+            message += `%0AThank you for shopping with Riddhima fashion!`;
+
+            window.open(`https://wa.me/916380463408?text=${message}`, '_blank');
+
+            closeOrderModal();
+            cart = [];
+            updateCartUI();
+            showToast('Order Sent!', 'Your order details have been sent via WhatsApp.');
+        }
+
+        // Handle Contact Submit
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.querySelector('input[type="text"]').value;
+            const phone = form.querySelector('input[type="tel"]').value;
+            const message = form.querySelector('textarea').value;
+
+            const whatsappMessage = `*New Message from Riddhima fashion Website*%0A%0A`;
+            whatsappMessage += `*Name:* ${name}%0A`;
+            whatsappMessage += `*Phone:* ${phone}%0A`;
+            whatsappMessage += `*Message:* ${message}%0A`;
+
+            window.open(`https://wa.me/916380463408?text=${whatsappMessage}`, '_blank');
+            form.reset();
+            showToast('Message Sent!', 'Your message has been sent via WhatsApp.');
+        }
+
+        // Show Toast
+        function showToast(title, message) {
+            const toast = document.getElementById('successToast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+
+            toast.style.transform = 'translateX(0)';
+            setTimeout(() => {
+                toast.style.transform = 'translateX(150%)';
+            }, 3000);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close modals on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeOrderModal();
+                const sidebar = document.getElementById('cartSidebar');
+                if (!sidebar.classList.contains('hidden')) {
+                    toggleCart();
+                }
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
